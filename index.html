@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Res Grid Studio - Visual Responsive Layout Builder</title>
+  <meta name="description" content="Visual responsive layout builder and CSS code generator with layouts, themes, components and framework snippets." />
+  <link rel="stylesheet" href="css/res-grid-studio.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/studio.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <aside class="studio-sidebar">
+      <div class="brand">
+        <span class="brand-mark">RG</span>
+        <div>
+          <strong>Res Grid Studio</strong>
+          <small>Layout Builder v3.0</small>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <a href="#builder">Visual Builder</a>
+        <a href="#presets">Layout Presets</a>
+        <a href="#components">Components</a>
+        <a href="#docs">How to Use</a>
+      </nav>
+
+      <div class="mini-card">
+        <strong>Generate. Copy. Use.</strong>
+        <p>Select layout options and export clean HTML/CSS/React/Tailwind code.</p>
+      </div>
+    </aside>
+
+    <main class="studio-main">
+      <header class="hero">
+        <div>
+          <span class="badge">No dependency • Pure CSS • Responsive</span>
+          <h1>Visual Responsive Layout Builder & CSS Code Generator</h1>
+          <p>Create dashboards, blogs, documentation pages, SaaS sections, ecommerce grids and portfolio layouts with configurable sidebars, topbars, footers, widths, gaps, colors and breakpoints.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#builder">Start Builder</a>
+            <a class="btn" href="docs/USAGE.md">Read Usage Guide</a>
+          </div>
+        </div>
+        <div class="hero-preview rgs-theme-dark">
+          <div class="rgs-app rgs-app-left-sidebar rgs-has-topbar rgs-has-footer" style="--rgs-sidebar-width:170px; --rgs-gap:12px; --rgs-radius:16px; min-height:360px;">
+            <header class="rgs-topbar">Topbar</header>
+            <aside class="rgs-sidebar">Sidebar</aside>
+            <main class="rgs-content">
+              <div class="rgs-grid rgs-grid-3 rgs-grid-md-2 rgs-grid-sm-1">
+                <div class="rgs-card">Users<br><b>2,543</b></div>
+                <div class="rgs-card">Orders<br><b>1,230</b></div>
+                <div class="rgs-card">Revenue<br><b>$45k</b></div>
+              </div>
+              <div class="rgs-card chart-card"></div>
+            </main>
+            <footer class="rgs-footer">Footer</footer>
+          </div>
+        </div>
+      </header>
+
+      <section id="builder" class="panel builder-grid">
+        <div class="builder-controls">
+          <h2>Visual Builder</h2>
+          <p class="muted">Choose options. The preview and generated code update automatically.</p>
+
+          <label>Layout Preset
+            <select id="preset">
+              <option value="admin">Admin Dashboard</option>
+              <option value="crm">CRM Dashboard</option>
+              <option value="docs">Documentation</option>
+              <option value="blog">Blog Layout</option>
+              <option value="saas">SaaS Landing</option>
+              <option value="ecommerce">Ecommerce Grid</option>
+              <option value="portfolio">Portfolio Masonry</option>
+              <option value="magazine">Magazine Layout</option>
+              <option value="knowledgebase">Knowledgebase</option>
+            </select>
+          </label>
+
+          <div class="toggle-grid">
+            <label><input type="checkbox" id="topbar" checked> Topbar</label>
+            <label><input type="checkbox" id="leftSidebar" checked> Left Sidebar</label>
+            <label><input type="checkbox" id="rightSidebar"> Right Sidebar</label>
+            <label><input type="checkbox" id="footer" checked> Footer</label>
+            <label><input type="checkbox" id="darkTheme"> Dark Theme</label>
+            <label><input type="checkbox" id="boxed" checked> Boxed Container</label>
+          </div>
+
+          <div class="control-pair">
+            <label>Container Width <input type="range" id="containerWidth" min="960" max="1600" value="1280"></label>
+            <output id="containerWidthOut">1280px</output>
+          </div>
+          <div class="control-pair">
+            <label>Sidebar Width <input type="range" id="sidebarWidth" min="180" max="360" value="260"></label>
+            <output id="sidebarWidthOut">260px</output>
+          </div>
+          <div class="control-pair">
+            <label>Right Sidebar Width <input type="range" id="rightWidth" min="180" max="360" value="300"></label>
+            <output id="rightWidthOut">300px</output>
+          </div>
+          <div class="control-pair">
+            <label>Gap <input type="range" id="gap" min="0" max="48" value="20"></label>
+            <output id="gapOut">20px</output>
+          </div>
+          <div class="control-pair">
+            <label>Padding <input type="range" id="padding" min="8" max="64" value="24"></label>
+            <output id="paddingOut">24px</output>
+          </div>
+          <div class="control-pair">
+            <label>Border Radius <input type="range" id="radius" min="0" max="32" value="16"></label>
+            <output id="radiusOut">16px</output>
+          </div>
+
+          <div class="color-grid">
+            <label>Primary <input type="color" id="primary" value="#2563eb"></label>
+            <label>Accent <input type="color" id="accent" value="#7c3aed"></label>
+            <label>Background <input type="color" id="background" value="#f6f8fc"></label>
+            <label>Surface <input type="color" id="surface" value="#ffffff"></label>
+          </div>
+
+          <h3>Responsive Columns</h3>
+          <div class="responsive-grid-controls">
+            <label>Desktop <select id="desktopCols"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+            <label>Tablet <select id="tabletCols"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+            <label>Mobile <select id="mobileCols"><option selected>1</option><option>2</option></select></label>
+          </div>
+
+          <div class="button-row">
+            <button class="btn primary" id="copyHtml">Copy HTML</button>
+            <button class="btn" id="copyCss">Copy CSS</button>
+            <button class="btn" id="downloadCode">Download Code</button>
+          </div>
+        </div>
+
+        <div class="builder-output">
+          <div class="preview-wrap">
+            <div id="preview" class="preview-stage"></div>
+          </div>
+          <div class="code-tabs">
+            <button data-tab="html" class="active">HTML</button>
+            <button data-tab="css">CSS</button>
+            <button data-tab="react">React</button>
+            <button data-tab="tailwind">Tailwind</button>
+          </div>
+          <pre class="code-box"><code id="codeBox"></code></pre>
+        </div>
+      </section>
+
+      <section id="presets" class="panel">
+        <h2>Ready-made Layout Presets</h2>
+        <p class="muted">Click any preset to load it into the builder.</p>
+        <div class="preset-grid" id="presetCards"></div>
+      </section>
+
+      <section id="components" class="panel">
+        <h2>Component Library</h2>
+        <p class="muted">Use these classes directly or copy them from generated examples.</p>
+        <div class="component-grid">
+          <div class="rgs-card"><h3>Cards</h3><p>Simple surface blocks with theme support.</p><button class="rgs-btn">Button</button></div>
+          <div class="rgs-alert success">Success alert component</div>
+          <div class="rgs-alert warning">Warning alert component</div>
+          <div class="rgs-badge">Badge</div>
+          <div class="rgs-table-wrap"><table class="rgs-table"><tr><th>Name</th><th>Status</th></tr><tr><td>Order #101</td><td>Complete</td></tr></table></div>
+          <div class="rgs-stat"><span>Total Sales</span><strong>$42,900</strong></div>
+          <div class="rgs-timeline"><div>Planning</div><div>Design</div><div>Launch</div></div>
+          <div class="rgs-pricing"><strong>Pro</strong><h3>$29</h3><button class="rgs-btn">Choose</button></div>
+        </div>
+      </section>
+
+      <section id="docs" class="panel docs-panel">
+        <h2>How Users Will Use This</h2>
+        <ol>
+          <li>Select a layout preset.</li>
+          <li>Turn topbar, sidebar, footer and theme options on/off.</li>
+          <li>Adjust widths, heights, padding, gaps, radius and colors.</li>
+          <li>Copy generated HTML/CSS or framework snippet.</li>
+          <li>Paste into any website, admin panel, CMS, ERP, Next.js, React or static project.</li>
+        </ol>
+        <a class="btn primary" href="docs/USAGE.md">Open Full Documentation</a>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">Copied</div>
+  <script src="js/layouts.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>
